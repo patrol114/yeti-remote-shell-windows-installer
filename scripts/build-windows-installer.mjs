@@ -31,7 +31,7 @@ export function buildWindowsInstaller(options = {}) {
 
   const sysoPath = join(windowsInstallerDir, 'rsrc_windows_amd64.syso');
   const goVersion = execFileSync('go', ['version'], { encoding: 'utf8' }).trim();
-  if (!goVersion.includes('go1.26.12')) {
+  if (!/\bgo1\.26\.12\b/.test(goVersion)) {
     throw new Error('Go 1.26.12 is required; found: ' + goVersion);
   }
   execFileSync('x86_64-w64-mingw32-windres', ['-i', 'resource.rc', '-O', 'coff', '-o', sysoPath], {

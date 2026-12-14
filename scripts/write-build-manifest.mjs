@@ -52,7 +52,7 @@ if (!version) {
 
 const goVersion = execFileSync('go', ['version'], { encoding: 'utf8' }).trim();
 const nodeVersion = execFileSync('node', ['--version'], { encoding: 'utf8' }).trim();
-if (!goVersion.includes('go1.26.12')) {
+if (!/\bgo1\.26\.12\b/.test(goVersion)) {
   throw new Error('Unexpected Go toolchain: ' + goVersion);
 }
 if (nodeVersion !== 'v22.24.0') {
