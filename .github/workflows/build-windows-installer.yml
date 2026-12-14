@@ -40,7 +40,7 @@ jobs:
 
       - name: Verify repository allowlist and source hashes
         run: |
-          find . -type f -not -path './.git/*' -not -path './dist/*' -not -path './dist-*/*' -not -path './.build/*' -not -name 'rsrc_windows_amd64.syso' -print | sed 's#^./##' | LC_ALL=C sort > "$RUNNER_TEMP/actual-files.txt"
+          find . -type f -not -path './.git/*' -not -path './dist/*' -not -path './.build/*' -not -name 'rsrc_windows_amd64.syso' -print | sed 's#^./##' | LC_ALL=C sort > "$RUNNER_TEMP/actual-files.txt"
           diff -u FILES-ALLOWLIST.txt "$RUNNER_TEMP/actual-files.txt"
           sha256sum --check SOURCE-MANIFEST.sha256
 

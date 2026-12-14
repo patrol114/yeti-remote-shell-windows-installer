@@ -1,4 +1,3 @@
 /dist/
 /.build/
 /installer/windows/rsrc_windows_amd64.syso
-/dist-*/
