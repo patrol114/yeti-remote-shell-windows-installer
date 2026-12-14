@@ -1,6 +1,6 @@
 # Code signing policy
 
-Status as of 2026-12-14: this project is not enrolled with SignPath Foundation and has no SignPath-issued certificate. The preview installer is unsigned and must not be presented as a trusted production release.
+Status as of 2026-12-14: this project is not enrolled with SignPath Foundation and has no SignPath-issued certificate. No binary release has been published. Any future preview installer will be unsigned until separately approved and must not be presented as a trusted production release.
 
 The source maintainer is patrol114. Before any future signing request, the maintainer must review the exact source commit, build workflow, generated artifact, and SHA-256 manifest. The same maintainer is the release approver until an independently assigned approver is documented. Every external pull request must receive maintainer review before merge.
 

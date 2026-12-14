@@ -12,10 +12,10 @@ The installer itself makes network requests to retrieve the artifacts explicitly
 
 ## Downloads
 
-Any binary published here is an unsigned test preview for build and eligibility review only. It is not a production installer. Do not use it to install the Agent on a real device. The preview release includes the MIT license, Go third-party notice, a SHA-256 file, and a build manifest linking the artifact to its source commit and GitHub Actions run.
+No binary is published yet. The public GitHub Actions run must build and verify the exact source before an unsigned test preview is made available. Any future preview will be labeled test-only, include its SHA-256 and provenance files, and must not be used to install the Agent on a real device.
 
-- [Download the unsigned YetiRemoteShellSetup.exe test preview](https://github.com/patrol114/yeti-remote-shell-windows-installer/releases/download/v1.0.33-unsigned-test/YetiRemoteShellSetup.exe)
-- [Open the unsigned preview release and its provenance files](https://github.com/patrol114/yeti-remote-shell-windows-installer/releases/tag/v1.0.33-unsigned-test)
+- [Check the public build workflow](https://github.com/patrol114/yeti-remote-shell-windows-installer/actions/workflows/build-windows-installer.yml)
+- [Open the releases page](https://github.com/patrol114/yeti-remote-shell-windows-installer/releases)
 ## Build and test
 
 The build is configured for Go 1.26.12, Node.js 22.24.0, Ubuntu 24.04, and the Ubuntu 24.04 x86-64 MinGW binutils package version 2.41.90.20240122-1ubuntu1+11.4. The GitHub Actions workflow uses fresh Go caches for each run, does not restore dependency caches, verifies the source allowlist and SHA-256 manifest, runs the Go tests, builds the Windows x64 GUI executable twice with fresh caches and requires byte-for-byte identical output before uploading the unsigned artifact with its provenance manifest.
